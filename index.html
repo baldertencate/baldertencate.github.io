@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Projects by Balder ten Cate." />
+    <meta name="description" content="Public apps developed by Balder ten Cate." />
     <meta name="robots" content="index,follow" />
     <meta property="og:title" content="Balder ten Cate" />
-    <meta property="og:description" content="Projects by Balder ten Cate." />
+    <meta property="og:description" content="Public apps developed by Balder ten Cate." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://baldertencate.github.io/" />
     <meta property="og:site_name" content="Balder ten Cate" />
@@ -22,7 +22,8 @@
       * { box-sizing: border-box; }
       body { min-height: 100vh; margin: 0; display: grid; place-items: center; }
       main { width: min(520px, calc(100% - 40px)); padding: 64px 0; }
-      h1 { margin: 0 0 30px; font: 500 clamp(36px, 8vw, 54px)/1.05 Georgia, serif; }
+      h1 { margin: 0 0 18px; font: 500 clamp(36px, 8vw, 54px)/1.05 Georgia, serif; }
+      p { margin: 0 0 30px; color: #666d68; }
       nav { display: grid; gap: 12px; }
       a {
         padding: 15px 0;
@@ -34,7 +35,7 @@
         text-decoration: none;
       }
       a:hover, a:focus-visible { color: #2e5d45; }
-      a span:last-child { color: #7b817c; }
+      a span:last-child { color: #7b817c; text-align: right; }
     </style>
     <script type="application/ld+json">
       {
@@ -48,6 +49,7 @@
   <body>
     <main>
       <h1>Balder ten Cate</h1>
+      <p>Welcome to my GitHub Pages page. Some apps I developed for public use:</p>
       <nav aria-label="Projects">
         <a href="https://baldertencate.github.io/ravan/">
           <span>Ravân</span>
@@ -55,7 +57,7 @@
         </a>
         <a href="https://baldertencate.github.io/post-lattice-explorer/">
           <span>Post Lattice Explorer</span>
-          <span>Open project</span>
+          <span>Interactively explore the lattice of Boolean clones</span>
         </a>
       </nav>
     </main>
