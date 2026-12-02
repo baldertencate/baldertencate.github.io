@@ -23,6 +23,8 @@
   --publication-book-fill: #ffc36b;
   --site-width: 1040px;
   --reading-width: 676px;
+  /* One notch smaller throughout, without scaling layout dimensions. */
+  --font-scale: .9375;
   --body-font: "Lato", sans-serif;
   --title-font: "Raleway", sans-serif;
 }
@@ -34,7 +36,7 @@
 @font-face { font-family: Raleway; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/raleway-v27-latin-700.woff2') format('woff2'); }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 1rem; overflow-y: scroll; scrollbar-gutter: stable; }
-body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.5 var(--body-font); }
+body { margin: 0; color: var(--ink); background: var(--paper); font: calc(1rem * var(--font-scale))/1.5 var(--body-font); }
 a { color: var(--accent); text-decoration: none; text-underline-offset: .2em; }
 a:hover { text-decoration: underline; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
@@ -45,23 +47,23 @@ img { max-width: 100%; height: auto; }
 .skip-link:focus { left: 1rem; }
 .masthead { padding: 100px 0; background: #262626 url('../images/header-sunset.jpg') center / cover no-repeat; }
 .masthead-inner { text-align: center; }
-.site-title { display: inline-block; padding: 30px; background: var(--nav-background); color: white; font: 700 31.5px/1 var(--title-font); text-transform: uppercase; letter-spacing: 4px; }
+.site-title { display: inline-block; padding: 30px; background: var(--nav-background); color: white; font: 700 calc(1.96875rem * var(--font-scale))/1 var(--title-font); text-transform: uppercase; letter-spacing: 4px; }
 .site-title:hover { color: var(--accent); text-decoration: none; }
 .site-navigation { background: var(--nav-background); }
 .navigation-list { display: flex; flex-wrap: wrap; padding: 0; list-style: none; }
 .navigation-list li { position: relative; margin: 0; line-height: 1; }
 .navigation-list li + li::before { content: '/'; color: #555; position: absolute; left: -3px; top: 50%; transform: translateY(-50%); }
-.navigation-list a { display: block; padding: 25px 16px; color: #bfbfbf; font-size: .875rem; line-height: 1; letter-spacing: 1px; text-transform: uppercase; }
+.navigation-list a { display: block; padding: 25px 16px; color: #bfbfbf; font-size: calc(.875rem * var(--font-scale)); line-height: 1; letter-spacing: 1px; text-transform: uppercase; }
 .navigation-list li:first-child a { padding-left: 0; }
 .navigation-list a[aria-current], .navigation-list a:hover { color: white; text-decoration: underline; }
 .main-wrapper { margin-top: 100px; }
 .page-body { width: 65%; }
 .page-header { margin-bottom: 6%; }
-h1 { margin: 0 0 15px; color: var(--heading); font-size: 45px; line-height: 1.2; overflow-wrap: anywhere; }
+h1 { margin: 0 0 15px; color: var(--heading); font-size: calc(45px * var(--font-scale)); line-height: 1.2; overflow-wrap: anywhere; }
 p { margin: 0 0 20px; }
 h2, h3, h4 { line-height: 1.2; margin: 40px 0 20px; }
-.page-content { font-size: 1.1875rem; }
-.small-text, .bio-columns, .publications { font-size: 1rem; }
+.page-content { font-size: calc(1.1875rem * var(--font-scale)); }
+.small-text, .bio-columns, .publications { font-size: calc(1rem * var(--font-scale)); }
 .page-content > :first-child { margin-top: 0; }
 .page-content > :last-child { margin-bottom: 0; }
 ul, ol { margin: 0 0 30px 30px; padding: 0; }
@@ -78,7 +80,7 @@ figure { margin: 30px 0; }
 table { width: 100%; border-collapse: collapse; margin: 0; }
 td { padding: .5em; border-block: 1px solid var(--rule); line-height: 1.2; vertical-align: middle; }
 .content-table tr:nth-child(odd) { background: #f0f0f0; }
-.profile-table { font-size: 1rem; }
+.profile-table { font-size: calc(1rem * var(--font-scale)); }
 .profile-table td:first-child { width: 215px; }
 .profile-table img { display: block; width: 200px; }
 .funding-logo { width: 250px; }
@@ -96,7 +98,7 @@ td { padding: .5em; border-block: 1px solid var(--rule); line-height: 1.2; verti
   border: 1px solid currentColor;
   background: var(--publication-tile-fill);
   color: var(--publication-tile-ink);
-  font-size: .875rem;
+  font-size: calc(.875rem * var(--font-scale));
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
@@ -112,15 +114,15 @@ mark { background: var(--award); color: inherit; }
 mark a { color: #14568e; }
 .download { margin-bottom: 24px; }
 .download-button { display: inline-block; margin-left: 1em; padding: .3em .65em; color: white; background: var(--nav-background); }
-.software-list { font-size: 1rem; }
+.software-list { font-size: calc(1rem * var(--font-scale)); }
 .software-description::before { content: '— '; }
-.site-footer { margin-top: 7.5%; padding: 70px 0 30px; color: #aaa; background: var(--nav-background); font-size: .8125rem; letter-spacing: 1px; text-transform: uppercase; }
+.site-footer { margin-top: 7.5%; padding: 70px 0 30px; color: #aaa; background: var(--nav-background); font-size: calc(.8125rem * var(--font-scale)); letter-spacing: 1px; text-transform: uppercase; }
 .footer-inner { display: flex; justify-content: space-between; gap: 1.5rem; border-top: 2px solid #363636; padding-top: 25px; }
 .site-footer p { margin: 0; }
 .site-footer a { color: inherit; }
 @media (max-width: 1040px) {
   .main-wrapper { margin-top: 7.5%; }
-  h1 { font-size: 40px; }
+  h1 { font-size: calc(40px * var(--font-scale)); }
   .navigation-list { flex-wrap: nowrap; }
   .navigation-list a { padding-inline: 6px; }
 }
@@ -134,8 +136,8 @@ mark a { color: #14568e; }
 }
 @media (max-width: 700px) {
   .masthead { padding: 60px 0; }
-  .site-title { padding: 20px; font-size: clamp(20px, 5vw, 28px); letter-spacing: 3px; }
-  h1 { font-size: 2rem; }
+  .site-title { padding: 20px; font-size: clamp(calc(20px * var(--font-scale)), calc(5vw * var(--font-scale)), calc(28px * var(--font-scale))); letter-spacing: 3px; }
+  h1 { font-size: calc(2rem * var(--font-scale)); }
   .page-header { margin-bottom: 25px; }
   .bio-columns { display: block; }
   .bio-columns .content-image { max-width: 230px; }
@@ -149,7 +151,7 @@ mark a { color: #14568e; }
 @media (max-width: 400px) {
   .site-width { max-width: 90%; }
   .navigation-list { max-width: 96%; }
-  .navigation-list a { font-size: .875rem; letter-spacing: .3px; padding: 13px 10px; }
+  .navigation-list a { font-size: calc(.875rem * var(--font-scale)); letter-spacing: .3px; padding: 13px 10px; }
 }
 @media print {
   .masthead, .site-navigation, .site-footer, .skip-link { display: none; }
