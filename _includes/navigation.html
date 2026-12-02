@@ -1,0 +1,7 @@
+<nav class="site-navigation" aria-label="Main navigation">
+  <ul class="site-width navigation-list">
+  {% for item in site.data.navigation %}
+    <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+  {% endfor %}
+  </ul>
+</nav>

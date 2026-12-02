@@ -1,15 +1,9 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://baldertencate.github.io/</loc>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://baldertencate.github.io/ravan/</loc>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://baldertencate.github.io/post-lattice-explorer/</loc>
-    <priority>0.9</priority>
-  </url>
+{% assign ordered_pages = site.pages | sort: 'url' %}{% for entry in ordered_pages %}{% if entry.layout == 'default' and entry.url != '/404.html' %}  <url><loc>{{ entry.url | absolute_url | xml_escape }}</loc></url>
+{% endif %}{% endfor %}  <url><loc>https://baldertencate.github.io/ravan/</loc></url>
+  <url><loc>https://baldertencate.github.io/post-lattice-explorer/</loc></url>
 </urlset>

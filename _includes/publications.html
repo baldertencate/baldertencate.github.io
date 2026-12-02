@@ -1,0 +1,20 @@
+{% comment %}Lists contain references only. Citation data and type styling each have one source.{% endcomment %}
+{% assign publication_list = site.data.publication_lists[include.collection] %}
+{% assign list_open = false %}
+{% assign last_heading = '' %}
+{% for publication_id in publication_list.publications %}
+  {% assign publication = site.data.publications[publication_id] %}
+  {% assign publication_type = site.data.publication_types[publication.type] %}
+  {% unless publication.omitted %}
+    {% capture heading %}{% if publication_list.show_headings %}{% if publication.status == 'under-submission' %}Under submission:{% elsif publication.status == 'forthcoming' %}To appear:{% else %}{{ publication.year }}:{% endif %}{% endif %}{% endcapture %}
+    {% if list_open == false or heading != last_heading %}
+      {% if list_open %}</ul>{% endif %}
+      {% unless heading == '' %}<p class="publication-heading">{{ heading }}</p>{% endunless %}
+      <ul class="publications">
+      {% assign list_open = true %}
+      {% assign last_heading = heading %}
+    {% endif %}
+  <li id="{{ publication.anchors[include.collection] | default: publication_id }}" data-publication-id="{{ publication_id }}" class="publication{% unless publication_type.marker %} publication-unmarked{% endunless %}"{% if publication.classification_review %} data-classification-review="true"{% endif %}>{% if publication_type.marker %}<abbr class="publication-marker" data-publication-type="{{ publication_type.marker }}" title="{{ publication_type.label }}" aria-label="{{ publication_type.label }}">{{ publication_type.marker }}</abbr>{% endif %}<span class="citation">{% include publication-citation.html publication=publication %}</span></li>
+  {% endunless %}
+{% endfor %}
+{% if list_open %}</ul>{% endif %}

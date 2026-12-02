@@ -1,0 +1,17 @@
+title: Balder ten Cate
+url: https://baldertencate.github.io
+baseurl: ""
+lang: en
+description: "Academic website of Balder ten Cate, University of Amsterdam."
+markdown: kramdown
+permalink: pretty
+strict_front_matter: true
+exclude:
+  - AGENTS.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - vendor
+  - .bundle
+  - .gitignore
