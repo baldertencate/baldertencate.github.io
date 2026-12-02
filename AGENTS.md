@@ -11,6 +11,9 @@ folders in this repository. Never create routes that shadow `/ravan/` or
 - Root HTML files: page content and Jekyll front matter. HTML is intentional:
   rich text is kept with the page content. New prose can use Markdown.
 - `_layouts/default.html`: shared document, photographic masthead, footer.
+- `_layouts/redirect.html`, `b.d.tencate/`: explicit compatibility redirects for
+  the UvA prefix retained by WordPress Relocate Site. Keep targets local, preserve
+  query strings/fragments, and do not redirect arbitrary missing paths or apps.
 - `_includes/navigation.html`, `_data/navigation.yml`: navigation and ordering.
 - `_data/publications.yml`: one canonical, plain-data record per publication,
   keyed by a descriptive stable identifier. This is the only editable source

@@ -110,3 +110,13 @@ that shadow those applications.
 
 References: [Jekyll quickstart](https://jekyllrb.com/docs/),
 [GitHub Pages dependency versions](https://pages.github.com/versions/).
+
+## Old UvA address compatibility
+
+WordPress’s whole-site redirect retains `/b.d.tencate/` in its destination.
+The pages under `b.d.tencate/` redirect the homepage and academic subpages
+to their current paths using `_layouts/redirect.html`. JavaScript replaces
+the history entry and retains query strings and fragments; HTML refresh and
+a visible link provide fallbacks. These are browser redirects served as static
+pages, not HTTP 301 responses. They do not redirect WordPress API requests or
+map old uploaded files, and do not affect the independently hosted apps.
