@@ -330,6 +330,8 @@ craig-interpolation-csl:
 
 description-logic-examples-dl:
   type: conference
+  omitted: true
+  omission_reason: Removed from public lists at the owner’s request.
   authors: B. ten Cate, R. Koudijs, and A. Ozaki
   year: 2024
   title: On the Power and Limitations of Examples for Description Logic Concepts (Extended Abstract)
@@ -343,6 +345,8 @@ description-logic-examples-dl:
 
 formulas-post-lattice:
   type: conference
+  omitted: true
+  omission_reason: Removed from public lists at the owner’s request.
   authors: B. ten Cate and A. Ganguly
   year: 2024
   title: Characterizing Formulas via Post’s Lattice
