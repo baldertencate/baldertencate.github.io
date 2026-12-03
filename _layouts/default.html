@@ -32,8 +32,7 @@
   </main>
   <footer class="site-footer">
     <div class="site-width footer-inner">
-      <p>© {{ site.time | date: '%Y' }} <a href="{{ '/' | relative_url }}">{{ site.title }}</a></p>
-      <p>Original design by <a href="https://andersnoren.se">Anders Noren</a> · <a href="#top">Up ↑</a></p>
+      <p>Last modified: <time datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | date: '%-d %B %Y' }}</time></p>
     </div>
   </footer>
 </body>

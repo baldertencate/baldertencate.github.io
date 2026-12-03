@@ -59,6 +59,14 @@ gnns-with-node-identifiers:
   anchors:
     recent: recent-05
 
+back-and-forth-formulas-examples:
+  type: chapter
+  authors: Balder ten Cate
+  year: 2026
+  title: 'Back and Forth Between Formulas and Examples: Some Case Studies in Logic and Learning'
+  venue: 'Logic and AI Today: Interfaces After the Deep Learning Revolution'
+  venue_editors: J. van Benthem, L. Hornischer, T. Icard, and F. Liu
+
 extremal-fitting-jacm:
   type: journal
   authors: B. ten Cate, V. Dalmau, M. Funk, and C. Lutz
