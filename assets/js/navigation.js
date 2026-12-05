@@ -8,7 +8,6 @@
   const pageLinks = [...navigation.querySelectorAll('a[href]')];
   const pages = new Set(pageLinks.map(link => new URL(link.href).pathname));
   const cache = new Map();
-  const positions = new Map();
   let currentURL = location.href;
   let pending;
   let sequence = 0;
@@ -28,7 +27,6 @@
   cache.set(new URL(currentURL).pathname, snapshot(document));
 
   async function navigate(url, fromHistory = false) {
-    positions.set(currentURL, [scrollX, scrollY]);
     pending?.abort();
     const controller = new AbortController();
     pending = controller;
@@ -61,9 +59,12 @@
         else link.removeAttribute('aria-current');
       }
       currentURL = url.href;
-      main.focus({ preventScroll: true });
-      const position = fromHistory ? positions.get(url.href) : null;
-      window.scrollTo(position?.[0] || 0, position?.[1] || 0);
+      // The browser restores each history entry's scroll position after popstate.
+      // Moving focus or scrolling here on Back/Forward races that restoration.
+      if (!fromHistory) {
+        main.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
     } catch (error) {
       if (error.name !== 'AbortError' && navigationID === sequence) location.assign(url.href);
     } finally {
@@ -92,8 +93,12 @@
   window.addEventListener('popstate', () => {
     const url = new URL(location.href);
     // Leave native in-page anchor history alone.
-    if (url.pathname === new URL(currentURL).pathname && !pending) return;
-    if (!url.search && !url.hash && pages.has(url.pathname) && cache.has(url.pathname)) navigate(url, true);
+    if (url.pathname === new URL(currentURL).pathname && !pending) {
+      currentURL = url.href;
+      return;
+    }
+    // Cached pages render synchronously, before native scroll restoration.
+    if (!url.search && pages.has(url.pathname) && cache.has(url.pathname)) navigate(url, true);
     else location.reload();
   });
 })();

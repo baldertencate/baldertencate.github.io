@@ -1,7 +1,7 @@
 # Balder ten Cate — academic website
 
 A lightweight Jekyll academic website. Publication data, page content, shared
-templates, and styling are maintained separately. Software links to the
+templates, and styling are maintained separately. Resources links to the
 independently hosted applications.
 
 ## Preview locally

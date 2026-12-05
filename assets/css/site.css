@@ -53,9 +53,13 @@ img { max-width: 100%; height: auto; }
 .navigation-list { display: flex; flex-wrap: wrap; padding: 0; list-style: none; }
 .navigation-list li { position: relative; margin: 0; line-height: 1; }
 .navigation-list li + li::before { content: '/'; color: #555; position: absolute; left: -3px; top: 50%; transform: translateY(-50%); }
-.navigation-list a { display: block; padding: 25px 16px; color: #bfbfbf; font-size: calc(.875rem * var(--font-scale)); line-height: 1; letter-spacing: 1px; text-transform: uppercase; }
+.navigation-list a { display: block; padding: 25px 16px; color: #bfbfbf; font-size: calc(.875rem * var(--font-scale)); line-height: 1; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; }
 .navigation-list li:first-child a { padding-left: 0; }
-.navigation-list a[aria-current], .navigation-list a:hover { color: white; text-decoration: underline; }
+.navigation-list a[aria-current="page"] { color: white; text-decoration: underline; }
+/* Touch browsers can keep :hover on the last tapped tab after Back. */
+@media (hover: hover) and (pointer: fine) {
+  .navigation-list a:hover { color: white; text-decoration: underline; }
+}
 .main-wrapper { margin-top: 100px; }
 .page-body { width: 65%; }
 .page-header { margin-bottom: 6%; }

@@ -39,7 +39,7 @@ folders in this repository. Never create routes that shadow `/ravan/` or
 Evolve the original academic site. Retain the header image, Lato body,
 Raleway uppercase name, dark navigation with slash separators, blue links,
 white background, compact lists, and narrow left-aligned text column.
-Keep the five original navigation items and add Software last. LLAMA and
+Keep the five original navigation items and add Resources last. LLAMA and
 Some old PDFs keep their existing routes without new main-menu items.
 Do not add cards, marketing copy, a new hero, large whitespace, or a theme.
 Use responsive wrapping and readable text; do not hide academic content.
@@ -87,7 +87,7 @@ wording, venue spelling, URLs, and award labels. Whitespace, punctuation, and
 italicization are standardized by the template as the owner authorized.
 
 Only rewrite old-site internal links to corresponding local routes. The About
-page's old GitHub landing-page link now leads to Software. Keep the two
+page's old GitHub landing-page link now leads to Resources. Keep the two
 application URLs byte-for-byte unchanged. Never add a user-site 404 fallback
 that would intercept these project sites.
 
