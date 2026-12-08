@@ -2,6 +2,16 @@
 # LLAMA is a frozen HTML archive and does not read this file.
 # Conference venue names omit the trailing year: the template adds it from year.
 
+kamp-semirings:
+  type: preprint
+  authors: B. ten Cate, P. Gastin
+  year: 2026
+  title: Kamp Theorems for Semiring-Weighted LTL
+  status: under-submission
+  links:
+  - label: arxiv
+    url: https://arxiv.org/pdf/2612.07264
+  
 modal-definability-finite:
   type: preprint
   authors: J. van Benthem, B. ten Cate and X. Yang
