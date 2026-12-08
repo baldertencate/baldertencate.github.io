@@ -1,4 +1,5 @@
-# One record per publication. Lists and display order are in publication_lists.yml.
+# Recent publications, in display order. Add each new record at its desired position.
+# LLAMA is a frozen HTML archive and does not read this file.
 # Conference venue names omit the trailing year: the template adds it from year.
 
 modal-definability-finite:
@@ -203,7 +204,6 @@ query-repairs:
     url: https://arxiv.org/abs/2501.11162
   anchors:
     recent: recent-16
-    llama: llama-01
 
 deterministic-computation-popl:
   type: conference
@@ -217,7 +217,6 @@ deterministic-computation-popl:
   venue_url: https://dl.acm.org/doi/10.1145/3704861
   anchors:
     recent: recent-17
-    llama: llama-02
 
 craig-interpolation-lmcs:
   type: journal
@@ -244,7 +243,6 @@ tarski-relation-algebra:
   venue_url: https://doi.org/10.46298/lmcs-20(3:20)2024
   anchors:
     recent: recent-19
-    llama: llama-03
 
 characterising-modal-formulas-tocl:
   type: journal
@@ -258,7 +256,6 @@ characterising-modal-formulas-tocl:
   venue_url: https://maestro.acm.org/trk/clickp?ref=z16l2snue3_2-2edaa_0x33ae25x0596&doi=3649461
   anchors:
     recent: recent-20
-    llama: llama-04
 
 non-efficient-pac-learning:
   type: journal
@@ -271,7 +268,6 @@ non-efficient-pac-learning:
   venue_url: https://www.sciencedirect.com/science/article/pii/S0020019023000741
   anchors:
     recent: recent-21
-    llama: llama-05
 
 description-logic-examples-ijcai:
   type: conference
@@ -282,7 +278,6 @@ description-logic-examples-ijcai:
   venue_url: https://www.ijcai.org/proceedings/2024/395
   anchors:
     recent: recent-22
-    llama: llama-06
 
 datalog-right-adjoints-icdt:
   type: conference
@@ -296,7 +291,6 @@ datalog-right-adjoints-icdt:
     url: /assets/documents/icdt24-datalog-adjoints-full.pdf
   anchors:
     recent: recent-23
-    llama: llama-07
 
 homomorphism-counts-query-algorithms:
   type: conference
@@ -307,7 +301,6 @@ homomorphism-counts-query-algorithms:
   venue_url: https://doi.org/10.4230/LIPIcs.ICDT.2024.8
   anchors:
     recent: recent-24
-    llama: llama-08
 
 craig-interpolation-fossacs:
   type: conference
@@ -321,7 +314,6 @@ craig-interpolation-fossacs:
     url: https://etaps.org/awards/best-paper/
   anchors:
     recent: recent-25
-    llama: llama-09
 
 craig-interpolation-csl:
   type: conference
@@ -334,7 +326,6 @@ craig-interpolation-csl:
   - text: Invited Lecture
   anchors:
     recent: recent-26
-    llama: llama-10
 
 description-logic-examples-dl:
   type: conference
@@ -349,7 +340,6 @@ description-logic-examples-dl:
     belong in Cf.
   anchors:
     recent: recent-27
-    llama: llama-11
 
 formulas-post-lattice:
   type: conference
@@ -365,7 +355,6 @@ formulas-post-lattice:
     please review.
   anchors:
     recent: recent-28
-    llama: llama-12
 
 fitting-algorithms-sigmod-record:
   type: journal
@@ -383,7 +372,6 @@ fitting-algorithms-sigmod-record:
     url: https://sigmod.org/sigmod-awards/sigmod-research-highlights/
   anchors:
     recent: recent-29
-    llama: llama-14
 
 sat-pac-learning-ijcai:
   type: conference
@@ -400,7 +388,6 @@ sat-pac-learning-ijcai:
     url: https://ijcai-23.org/distinguished-paper-awards/
   anchors:
     recent: recent-30
-    llama: llama-15
 
 extremal-fitting-pods:
   type: conference
@@ -417,7 +404,6 @@ extremal-fitting-pods:
     url: https://sigmod.org/pods-home/pods-best-paper-awards/
   anchors:
     recent: recent-31
-    llama: llama-16
 
 sat-pac-learning-dl:
   type: conference
@@ -430,7 +416,6 @@ sat-pac-learning-dl:
     belong in Cf.
   anchors:
     recent: recent-32
-    llama: llama-17
 
 extremal-fitting-generalization:
   type: report
@@ -442,7 +427,6 @@ extremal-fitting-generalization:
   report_url: https://arxiv.org/abs/2312.03407
   anchors:
     recent: recent-33
-    llama: llama-18
 
 datalog-right-adjoints-report:
   type: report
@@ -454,7 +438,6 @@ datalog-right-adjoints-report:
   report_url: https://arxiv.org/pdf/2302.06366.pdf
   anchors:
     recent: recent-34
-    llama: llama-13
 
 unique-characterizations-tods:
   type: journal
@@ -471,7 +454,6 @@ unique-characterizations-tods:
     url: https://arxiv.org/abs/2008.06824
   anchors:
     recent: recent-35
-    llama: llama-19
 
 local-dependence-guarding:
   type: conference
@@ -486,7 +468,6 @@ local-dependence-guarding:
     url: https://arxiv.org/abs/2206.06046
   anchors:
     recent: recent-36
-    llama: llama-20
 
 characterising-modal-formulas-short-presentation:
   type: presentation

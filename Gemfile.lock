@@ -30,6 +30,8 @@ GEM
       rouge (>= 1.7, < 4)
       safe_yaml (~> 1.0)
       webrick (>= 1.0)
+    jekyll-redirect-from (0.16.0)
+      jekyll (>= 3.3, < 5.0)
     jekyll-sass-converter (1.5.2)
       sass (~> 3.4)
     jekyll-watch (2.2.1)
@@ -67,6 +69,7 @@ PLATFORMS
 DEPENDENCIES
   ffi (~> 1.17.2, < 1.17.4)
   jekyll (~> 3.10.0)
+  jekyll-redirect-from (= 0.16.0)
   public_suffix (~> 5.1)
   webrick (~> 1.9)
 

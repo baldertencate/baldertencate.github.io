@@ -22,8 +22,8 @@ Open <http://127.0.0.1:4000/>. Stop the server with Ctrl+C. Jekyll watches the
 source files and rebuilds on edits; restart it after changing `_config.yml`.
 This builds locally and does not publish anything.
 
-Jekyll 3.10 matches GitHub Pages' branch builder. `Gemfile.lock` records the
-preview dependencies. The ffi and public_suffix bounds also permit the
+Jekyll 3.10 and jekyll-redirect-from 0.16.0 match GitHub Pages' branch builder.
+`Gemfile.lock` records the preview dependencies. The ffi and public_suffix bounds also permit the
 macOS system Ruby 2.6; a maintained Ruby installation is preferable for future
 work. No Node installation or JavaScript build is required.
 
@@ -32,8 +32,9 @@ work. No Node installation or JavaScript build is required.
 - Change page content in `index.html`, `activities.html`, `students.html`,
   `resume.html`, `llama.html`, `pdfs.html`, and `software.html`.
 - Change navigation in `_data/navigation.yml`.
-- Edit each publication once in `_data/publications.yml`.
-- Set the two lists' membership and order in `_data/publication_lists.yml`.
+- Add, edit, and reorder recent publications in `_data/publications.yml` alone.
+- LLAMA is a frozen HTML archive in `llama.html`; publication data edits do not
+  change its citations.
 - Type-to-tile mapping is in `_data/publication_types.yml`; styling is in CSS.
 - Adjust colors, typography, column widths, spacing, and mobile breakpoints
   centrally in `assets/css/site.css`.
@@ -58,10 +59,17 @@ query-repairs:
   venue: Proceedings of ICDT
 ```
 
-Both page lists refer to `query-repairs`. The main list is the canonical citation
-source, as requested; LLAMA now shows the same citation and links. Updating the
-record updates both pages. List order remains explicit and is never sorted.
-Recent section headings are derived from status/year in that same record.
+Insert a new record at the position where it should appear on Recent Publications.
+Records render in their order in this file, without automatic sorting. Adding,
+editing, or reordering a publication requires changing only `_data/publications.yml`.
+Section headings are derived from each record's status and year; existing fragment
+IDs are preserved. New records can omit `anchors` and use their descriptive key
+as their fragment ID.
+
+The LLAMA project's content, including all of its citations, is frozen as literal
+HTML in `llama.html`. Changes to publication data and citation templates do not
+alter it. Its shared site layout and CSS continue to apply. Any records that exist
+only in that archive should be commented out in the YAML file.
 
 The template adds `(2025)` after the authors, bolds the title, italicizes the
 venue, and adds `2025` to a conference venue. There is no embedded HTML in the
@@ -114,9 +122,21 @@ References: [Jekyll quickstart](https://jekyllrb.com/docs/),
 ## Old UvA address compatibility
 
 WordPress’s whole-site redirect retains `/b.d.tencate/` in its destination.
-The pages under `b.d.tencate/` redirect the homepage and academic subpages
-to their current paths using `_layouts/redirect.html`. JavaScript replaces
-the history entry and retains query strings and fragments; HTML refresh and
+Each root page declares its legacy URL in front matter, for example:
+
+```yaml
+redirect_from: /b.d.tencate/llama/
+```
+
+The GitHub Pages-supported `jekyll-redirect-from` plugin generates the redirect
+pages during the build; there are no hand-maintained source files under
+`b.d.tencate/`. Its version is pinned to GitHub Pages' supported 0.16.0 in the
+Gemfile and enabled in `_config.yml`.
+
+The shared `_layouts/redirect.html` uses the plugin's `page.redirect.to` value.
+It keeps navigation on the same host, including during local preview, replaces
+the history entry, and retains query strings and fragments. HTML refresh and
 a visible link provide fallbacks. These are browser redirects served as static
-pages, not HTTP 301 responses. They do not redirect WordPress API requests or
-map old uploaded files, and do not affect the independently hosted apps.
+pages, not HTTP 301 responses. Only the declared aliases redirect; missing URLs,
+WordPress API paths, old uploaded files, and the independently hosted apps are
+unaffected.

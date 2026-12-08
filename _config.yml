@@ -6,6 +6,8 @@ description: "Academic website of Balder ten Cate, University of Amsterdam."
 markdown: kramdown
 permalink: pretty
 strict_front_matter: true
+plugins:
+  - jekyll-redirect-from
 exclude:
   - AGENTS.md
   - README.md
