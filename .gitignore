@@ -7,3 +7,5 @@ vendor/
 .venv/
 __pycache__/
 .DS_Store
+/_includes/generated-publications.html
+/_includes/generated-publications.html.tmp

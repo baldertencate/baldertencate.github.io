@@ -17,3 +17,4 @@ exclude:
   - vendor
   - .bundle
   - .gitignore
+  - publications.bib

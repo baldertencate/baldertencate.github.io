@@ -18,18 +18,18 @@ folders in this repository. Never create routes that shadow `/ravan/` or
   `page.redirect.to`, keeps targets local, and preserves query strings/fragments.
   Do not redirect arbitrary missing paths or apps.
 - `_includes/navigation.html`, `_data/navigation.yml`: navigation and ordering.
-- `_data/publications.yml`: recent publications keyed by descriptive stable
-  identifiers, in display order. This is the only file to edit when adding,
-  updating, or reordering publications on the recent publications page.
+- `publications.bib`: the sole editable publication source, in display order.
+  Citation keys become HTML IDs. No separate order list or anchor metadata.
 - `llama.html`: frozen project content, including static publication HTML.
-  It does not read publication data or citation templates.
-- `_data/publication_types.yml`: the single mapping from descriptive `type`
-  to tile abbreviation and accessible label.
-- `_includes/publications.html`: renders publication records in YAML order,
-  deriving headings from their status and year and adding type tiles.
-- `_includes/publication-citation.html`: author/year, title, venue, details,
-  document links, and award formatting.
-- `_includes/publication-link.html`: escaped linked or plain field text.
+  It does not read publication data or the bibliography renderer.
+- `scripts/render-publications.rb`: parses standard BibTeX using BibTeX-Ruby,
+  validates it, and generates publication-list HTML directly. Owns citation
+  formatting, headings, type labels, links, and award markup.
+- `_includes/generated-publications.html`: ignored build artifact used by
+  `publications.html`; never maintain or commit it.
+- `scripts/test-publications.rb`, `scripts/check-site.rb`: converter regressions
+  and generated local-link/app-route checks.
+- `.github/workflows/pages.yml`: PR checks and publication from `main`.
 - `assets/css/site.css`: all presentation; adjust the CSS variables first.
 - `assets/js/navigation.js`: small progressive enhancement for persistent header/tab
   navigation; normal links are the fallback and application links are untouched.
@@ -54,36 +54,25 @@ Honor requested content edits. Otherwise preserve curated wording, author
 ordering, publication details, dates, links, and award annotations. Avoid
 unsolicited rewrites or corrections based on outside sources.
 
-Maintain recent publications in `_data/publications.yml` alone. Each record's
-position in that file determines its displayed position; never sort records
-automatically or maintain a separate membership/order list. Headings are derived
-from status and year. Add a new publication by inserting its complete record
-where it belongs in that file; no template or other content file needs editing.
+Maintain recent publications in `publications.bib` alone. Each entry's position
+in that file determines its displayed position; never sort automatically or add
+a separate membership/order file. Status/year determine headings. Adding a
+publication requires only a new BibTeX entry; no template editing or separate
+anchor metadata is needed. Stable citation keys become the generated HTML IDs.
+
+Use standard BibTeX fields and author/editor name lists. Preserve names, author
+order, titles, years, URLs, and distinctions. UTF-8 and standard LaTeX accents
+are supported. The renderer handles presentation; do not store HTML in fields.
+Use optional `status`, `arxiv`, `pdf`, `award`, and related fields documented in
+README.md for website-specific information. Keep omitted records and their
+reasons using `omitted = {true}`. Do not fetch or rewrite bibliographic content
+without a user request. Existing author separators are normalized by rendering.
 
 LLAMA is a frozen project archive. Its citations, links, type labels, and legacy
-fragment IDs are literal HTML in `llama.html`. Updating publication data or
-citation templates must not change its content. It retains the shared layout
-and CSS. If an archived publication exists only on LLAMA, keep any corresponding
-YAML record commented out rather than displaying it on Recent Publications.
-
-Use plain `authors`, numeric `year` (or null for an unknown forthcoming year),
-`title`, `type`, and `venue` fields. Never embed a year in `authors`, or store
-HTML, `lead_html`, `title_html`, or `details_html` in publication records.
-Conference `venue` values omit the trailing year: the citation template adds
-it from `year`. Store volume, issue, article number, pages, publisher, event,
-and report number separately when relevant. `venue_url`, `publisher_url`, and
-`report_url` link the corresponding field; `links` contains supplemental
-`label`/`url` pairs. `annotations` contains plain `text` and optional `url`
-for the preserved medal/award/highlight presentation. All venue italics,
-title bolding, separators, and link markup belong in the citation template.
-
-A record stores only its descriptive `type`: book, journal, conference,
-chapter, report, preprint, or presentation. Derive Bk/Jn/Cf/Ch/TR and accessible
-labels from `publication_types.yml`; never duplicate a marker on each paper.
-Preprints under submission use plain bullets through the preprint type.
-Retain the omitted short-presentation record with `omitted: true` and its
-reason. Existing `anchors` are legacy fragment identifiers, not separate
-citations; preserve them, and omit them for new records unless needed.
+fragment IDs are literal HTML in `llama.html`. Updating BibTeX or the renderer
+must not change it. Shared layout and CSS still apply. The rendered publication
+include is generated directly from BibTeX and ignored by Git; do not introduce a
+maintained YAML bibliography or a second maintained list.
 
 Tiles are square and styled centrally in CSS. Type colors: red journals,
 blue proceedings, grey reports, amber-orange books, and chocolate-brown
@@ -91,7 +80,7 @@ chapters with cream lettering. Labels supplement color. Workshop conference
 classifications remain flagged on their canonical records. The owner confirmed
 that ten Cate–Kappé (2025), “Algebras for Deterministic Computation are Inherently
 Incomplete” (POPL 2025 / PACMPL), is a conference publication; keep its type
-`conference`, regardless of the archival venue. Preserve all remaining author
+`conference` through the BibTeX `publication_type` override, regardless of the archival venue. Preserve all remaining author
 wording, venue spelling, URLs, and award labels. Whitespace, punctuation, and
 italicization are standardized by the template as the owner authorized.
 
@@ -102,14 +91,15 @@ that would intercept these project sites.
 
 ## Verification and release
 
-Run `./scripts/preview.sh --build` after changes and inspect the affected pages.
-Check that publication references resolve, dates and type tiles are correct,
+Run `./scripts/preview.sh --check` after generator or bibliography changes and
+inspect the affected pages. Check that dates and type tiles are correct,
 and local images/PDF links work. Compare desktop and narrow-screen layouts
 when changing presentation. Refresh the browser after edits to clear the
 navigation cache. HTTP access blocks and timeouts do not by themselves prove
 that external links are broken.
 
-Current Pages configuration: `main`, repository root, automatic branch build.
-Keep `.nojekyll` absent. Generated build output, installed dependencies, and
-local caches are ignored. Only push, merge, or deploy when explicitly requested;
-a push to `main` triggers the live site's existing deployment.
+Pages publication uses the custom GitHub Actions workflow. The repository must
+select Settings → Pages → Source → GitHub Actions once when adopting this build.
+PRs run validation/build/link checks; pushes to `main` also deploy. Generated HTML,
+build output, dependencies, and local caches are ignored. Only push, merge, or
+deploy when explicitly requested.

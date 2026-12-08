@@ -15,15 +15,19 @@ With Ruby installed, run from this directory:
 On the first run, this installs Bundler and the preview dependencies inside
 the ignored `vendor/` folder. It does not change your system Ruby installation.
 For a production build without starting the server, use
-`./scripts/preview.sh --build`. If you already manage Ruby and Bundler, the
-standard `bundle install` and `bundle exec jekyll serve` commands also work.
+`./scripts/preview.sh --build`. Run `./scripts/preview.sh --check` for the converter
+regression checks, site build, and local-link checks. If you already manage Ruby and Bundler, the
+manual commands are `bundle install`, `bundle exec ruby scripts/render-publications.rb`,
+and `bundle exec jekyll serve`.
 
-Open <http://127.0.0.1:4000/>. Stop the server with Ctrl+C. Jekyll watches the
-source files and rebuilds on edits; restart it after changing `_config.yml`.
+Open <http://127.0.0.1:4000/>. Stop the server with Ctrl+C. The preview script watches
+`publications.bib`, regenerates its HTML when it changes, and lets Jekyll rebuild
+the page. A malformed bibliography edit reports an error and retains the last
+good publication list. Restart preview after changing `_config.yml`.
 This builds locally and does not publish anything.
 
-Jekyll 3.10 and jekyll-redirect-from 0.16.0 match GitHub Pages' branch builder.
-`Gemfile.lock` records the preview dependencies. The ffi and public_suffix bounds also permit the
+Jekyll 3.10, jekyll-redirect-from 0.16.0, and BibTeX-Ruby 6.2 are locked in
+`Gemfile.lock`. The ffi and public_suffix bounds also permit the
 macOS system Ruby 2.6; a maintained Ruby installation is preferable for future
 work. No Node installation or JavaScript build is required.
 
@@ -32,10 +36,11 @@ work. No Node installation or JavaScript build is required.
 - Change page content in `index.html`, `activities.html`, `students.html`,
   `resume.html`, `llama.html`, `pdfs.html`, and `software.html`.
 - Change navigation in `_data/navigation.yml`.
-- Add, edit, and reorder recent publications in `_data/publications.yml` alone.
+- Add, edit, and reorder recent publications in `publications.bib` alone.
 - LLAMA is a frozen HTML archive in `llama.html`; publication data edits do not
   change its citations.
-- Type-to-tile mapping is in `_data/publication_types.yml`; styling is in CSS.
+- Publication formatting and type-to-tile mapping are in `scripts/render-publications.rb`;
+  styling remains in CSS.
 - Adjust colors, typography, column widths, spacing, and mobile breakpoints
   centrally in `assets/css/site.css`.
 - Edit the shared shell in `_layouts/default.html`.
@@ -48,69 +53,91 @@ work. No Node installation or JavaScript build is required.
 
 ## Publication data
 
-Each publication is defined once under a descriptive identifier:
+Edit **`publications.bib`** to add, change, or reorder a publication. Keep the
+entries in the desired display order; the build does not sort them. For example:
 
-```yaml
-query-repairs:
-  type: conference
-  authors: B. ten Cate, Ph. Kolaitis, and C. Lutz
-  year: 2025
-  title: Query Repairs
-  venue: Proceedings of ICDT
+```bibtex
+@inproceedings{query-repairs,
+  author = {B. ten Cate and Ph. Kolaitis and C. Lutz},
+  title = {Query Repairs},
+  year = {2025},
+  booktitle = {Proceedings of ICDT},
+  url = {https://doi.org/10.4230/LIPIcs.ICDT.2025.15},
+  arxiv = {2501.11162},
+}
 ```
 
-Insert a new record at the position where it should appear on Recent Publications.
-Records render in their order in this file, without automatic sorting. Adding,
-editing, or reordering a publication requires changing only `_data/publications.yml`.
-Section headings are derived from each record's status and year; existing fragment
-IDs are preserved. New records can omit `anchors` and use their descriptive key
-as their fragment ID.
+Standard BibTeX name forms (`B. ten Cate` or `ten Cate, B.`), string macros,
+cross-references, UTF-8, and LaTeX accents are supported. Author/editor order is
+preserved and separators are formatted consistently. Citation keys must be
+unique; they become the publication's HTML fragment ID, for example
+`/publications/#query-repairs`. There is no separate `anchors` field.
 
-The LLAMA project's content, including all of its citations, is frozen as literal
-HTML in `llama.html`. Changes to publication data and citation templates do not
-alter it. Its shared site layout and CSS continue to apply. Any records that exist
-only in that archive should be commented out in the YAML file.
+`scripts/render-publications.rb` reads the BibTeX and writes HTML directly to
+`_includes/generated-publications.html`. That include is regenerated, ignored by
+Git, and never edited by hand. There is no YAML conversion or publication list.
+Both the preview script and GitHub Actions run the generator before Jekyll.
 
-The template adds `(2025)` after the authors, bolds the title, italicizes the
-venue, and adds `2025` to a conference venue. There is no embedded HTML in the
-data, and the year is not repeated in the author or venue field. A `type` of
-`conference` automatically gives the blue Cf tile; it does not need `marker`
-or `kind`. Venue italicization and citation punctuation are consistent across
-all entries. Authors remain a plain string to preserve their curated order
-and naming conventions.
+Standard entry types determine the existing type tiles:
 
-Optional fields keep the remaining information explicit:
+| BibTeX type | Display type |
+| --- | --- |
+| `@article` | Jn — journal |
+| `@inproceedings` | Cf — conference |
+| `@incollection`, `@inbook` | Ch — chapter |
+| `@book`, `@proceedings` | Bk — book |
+| `@techreport`, `@report` | TR — report |
+| `@unpublished`, `@misc` | Plain bullet |
+
+Use standard `journal`, `booktitle`, `publisher`, `editor`, `year`, `volume`,
+`number`, `eid`, `pages`, `note`, `url`, and `doi` fields. `url` links the venue
+(or the report number for a report); `doi` supplies a DOI link when `url` is
+absent. For reports, `type` is the report label and `institution` is an optional
+prefix, e.g. `institution = {ILLC}` and `type = {Technical Report}`.
+
+The following optional fields preserve website-specific information:
 
 | Field | Purpose |
 | --- | --- |
-| `venue_url` | Link on the italic venue name |
-| `volume`, `issue`, `article`, `pages` | Journal/proceedings bibliographic details |
-| `event` | Conference name when an archival journal is the venue, e.g. POPL |
-| `editors` | True when the listed authors are editors of a book |
-| `publisher`, `publisher_url`, `venue_editors` | Book/chapter details |
-| `report_number`, `report_url` | Technical-report identifier and its link |
-| `links` | Supplemental `{label, url}` entries, e.g. an arxiv version or PDF |
-| `annotations` | `{text, url}` entries for award/highlight labels; URL optional |
-| `note`, `format` | Additional citation information, e.g. a column or extended abstract |
-| `status` | `under-submission` or `forthcoming` when applicable |
-| `omitted`, `omission_reason` | Preserve a source record while omitting its display |
-| `anchors` | Existing page-fragment aliases, retained for compatibility |
+| `status` | `under-submission` or `forthcoming`, determining the section heading |
+| `arxiv` | arXiv identifier or full URL; alternatively use `archiveprefix = {arXiv}` and `eprint` |
+| `pdf` | PDF URL, including a local `/assets/documents/...` path |
+| `arxiv_label`, `pdf_label` | Override the supplemental link's label |
+| `award`, `award_url` | Highlighted distinction and optional link |
+| `publisher_url` | Publisher link on a chapter citation |
+| `eventtitle` | Event name such as POPL, displayed with its year |
+| `publication_type` | Explicit display classification when the BibTeX type differs |
+| `format` | `extended-abstract` or `short-presentation` |
+| `omitted`, `omission_reason` | Keep an archived entry without displaying it (`omitted = {true}`) |
+| `classification_review` | Retained classification note; flags the rendered item for review |
 
-Unknown forthcoming years are `null`. Under-submission records use type
-`preprint` and ordinary bullets. Short presentations remain archived with
-`omitted: true`. Tile colors are red for journals, blue for proceedings,
-grey for reports, brown for chapters, and orange for books.
+For example, the POPL/PACMPL entry remains `@article` with
+`publication_type = {conference}` to retain its confirmed Cf classification.
+A forthcoming entry may omit `year`; otherwise supply a four-digit year.
+Year/status headings, venue italics, bold titles, links, type tiles, and award
+highlighting are generated automatically. A conference year is appended only
+when it is not already in the venue name and there is no separate event name.
+
+The LLAMA project's content and citations remain frozen HTML in `llama.html`.
+Editing the BibTeX or the renderer does not change it.
 
 ## GitHub Pages
 
-GitHub Pages is configured to build **main → /(root)** with Jekyll 3.10.
-No custom deployment workflow is required. Keep `.nojekyll` absent so Jekyll
-processes the templates and data. A push to `main` triggers publication.
+The source is built and published by `.github/workflows/pages.yml`.
+**One-time setup:** in the repository's **Settings → Pages → Build and deployment**,
+set **Source** to **GitHub Actions**. The former branch-based Jekyll builder cannot
+run the BibTeX generation step.
 
-Commit the source pages, `_data/`, `_includes/`, `_layouts/`, `assets/`, the
-configuration and dependency files, `scripts/preview.sh`, and the maintenance
-documentation. Generated `_site/` output, local `vendor/` dependencies, and
-preview caches are ignored and should not be committed.
+After that, a push to `main` validates the bibliography, runs converter regression
+checks, generates the HTML include, builds Jekyll, checks local links, and deploys
+the finished site. Pull requests run the same checks without deploying. Invalid
+BibTeX, duplicate citation keys, missing required publication fields, unsafe link
+schemes, missing local targets, and builds that shadow the independent app routes
+fail the workflow. External URL availability is not checked.
+
+Commit the source pages, `publications.bib`, scripts, workflow, configuration,
+dependency files, and maintenance documentation. Generated HTML, `_site/`, local
+`vendor/` dependencies, and preview caches are ignored and should not be committed.
 
 The apps `/ravan/` and `/post-lattice-explorer/` belong to separate repositories;
 they remain hosted independently. Do not add folders or fallback routes
